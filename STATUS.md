@@ -17,8 +17,8 @@ Technological Implementation / Design / Potential Impact / Innovation / Presenta
 - [x] 比赛详情抓取（curl + /tmp/dp.jar）
 - [x] 选题定稿：ShipLens（context digest + triage copilot）
 - [x] Forge 项目脚手架：manifest.yml / resolvers / @forge/react 前端 / vitest
-- [x] 本地 vitest 单测通过
-- [ ] npm install + forge lint（需 Forge CLI/登录）
+- [x] 本地 vitest 单测通过（5/5，vitest 2.1.9 / Node 22）
+- [x] GitHub repo: https://github.com/AgoniJJ/shiplens-codegeist2026 （已推送 main）
 - [ ] 部署到 Jira 云站做真实 demo
 - [ ] 5 分钟 demo 视频
 - [ ] Devpost 提交（留待项目成型后）
