@@ -1,0 +1,12 @@
+{
+  "name": "shiplens",
+  "version": "0.1.0",
+  "description": "ShipLens - Jira context digest & triage copilot (Codegeist 2026)",
+  "scripts": {
+    "test": "vitest run",
+    "lint": "forge lint"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.0"
+  }
+}

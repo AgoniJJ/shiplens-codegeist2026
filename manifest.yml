@@ -1,0 +1,53 @@
+modules:
+  jira:projectPage:
+    - key: shiplens-panel
+      resource: main
+      render: native
+      title: ShipLens Context
+      function: fetch-context
+  function:
+    - key: fetch-context
+      handler: resolvers.fetchProjectContext
+    - key: triage-input
+      handler: resolvers.triageIssueInput
+    - key: triage-issue
+      handler: resolvers.triageIssue
+  rovo:agent:
+    - key: triage-copilot
+      name: Triage Copilot
+      description: Triage new Jira issues with team context
+      prompt: >
+        You are a Jira triage copilot. Given a new issue, use the project context
+        (recent decisions, active work, related issues) to suggest severity,
+        likely owner, and duplicate links. Be concise and cite evidence.
+      actions:
+        - get-project-context
+        - triage-issue
+  rovo:action:
+    - key: get-project-context
+      name: Get project context
+      description: Fetches aggregated team activity and risk summary for a project
+      function: fetch-context
+    - key: triage-issue
+      name: Triage issue
+      description: Scores and routes a Jira issue using project context
+      input:
+        function: triage-input
+        schema:
+          type: object
+          properties:
+            issueKey:
+              type: string
+          required: [issueKey]
+      function: triage-issue
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/shiplens
+permissions:
+  scopes:
+    - read:jira-work
+    - read:graph:jira
