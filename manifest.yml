@@ -3,6 +3,8 @@ modules:
     - key: shiplens-panel
       resource: main
       render: native
+      resolver:
+        function: ui-fetch-context
       title: ShipLens Context
   function:
     - key: ui-fetch-context
