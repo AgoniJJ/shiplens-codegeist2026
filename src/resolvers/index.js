@@ -1,5 +1,5 @@
 import api, { route } from '@forge/api';
-import { buildDigest, triageIssue } from './logic';
+import { buildDigest, triageIssue as scoreIssue } from './logic';
 
 export async function fetchProjectContext() {
   const now = new Date();
@@ -27,5 +27,5 @@ export async function triageIssueInput({ payload }) {
 
 export async function triageIssue({ payload }) {
   const { issue, digest } = payload;
-  return triageIssue(issue, digest);
+  return scoreIssue(issue, digest);
 }
