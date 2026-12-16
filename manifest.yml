@@ -4,13 +4,12 @@ modules:
       resource: main
       render: native
       title: ShipLens Context
-      function: fetch-context
   function:
+    - key: ui-fetch-context
+      handler: resolvers.uiHandler
     - key: fetch-context
       handler: resolvers.fetchProjectContext
-    - key: triage-input
-      handler: resolvers.triageIssueInput
-    - key: triage-issue
+    - key: triage-issue-fn
       handler: resolvers.triageIssue
   rovo:agent:
     - key: triage-copilot
@@ -20,34 +19,42 @@ modules:
         You are a Jira triage copilot. Given a new issue, use the project context
         (recent decisions, active work, related issues) to suggest severity,
         likely owner, and duplicate links. Be concise and cite evidence.
+      conversationStarters:
+        - Triage this issue
+        - What needs attention in this project?
       actions:
         - get-project-context
         - triage-issue
-  rovo:action:
+  action:
     - key: get-project-context
       name: Get project context
-      description: Fetches aggregated team activity and risk summary for a project
+      description: Fetches aggregated team activity and risk summary for the Jira site
       function: fetch-context
+      actionVerb: GET
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Optional Jira project key to scope the digest
     - key: triage-issue
       name: Triage issue
       description: Scores and routes a Jira issue using project context
-      input:
-        function: triage-input
-        schema:
-          type: object
-          properties:
-            issueKey:
-              type: string
-          required: [issueKey]
-      function: triage-issue
+      function: triage-issue-fn
+      actionVerb: GET
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key to triage, for example PAY-121
 resources:
   - key: main
     path: src/frontend/index.jsx
 app:
   runtime:
     name: nodejs22.x
-  id: ari:cloud:ecosystem::app/shiplens
+  id: ari:cloud:ecosystem::app/0938a780-e0f9-4e76-adbf-6c292ff9752d
 permissions:
   scopes:
     - read:jira-work
-    - read:graph:jira
