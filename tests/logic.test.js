@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildDigest, triageIssue } from '../src/resolvers/logic.js';
+import { buildDigest, triageIssue } from '../src/logic.js';
 
 const now = new Date('2026-12-10T00:00:00Z');
 const D = 24 * 3600 * 1000;
