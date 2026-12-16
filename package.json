@@ -6,6 +6,13 @@
     "test": "vitest run",
     "lint": "forge lint"
   },
+  "dependencies": {
+    "@forge/api": "^3.0.0",
+    "@forge/bridge": "^4.0.0",
+    "@forge/react": "^10.0.0",
+    "@forge/resolver": "^1.6.0",
+    "react": "^18.2.0"
+  },
   "devDependencies": {
     "vitest": "^2.1.0"
   }
