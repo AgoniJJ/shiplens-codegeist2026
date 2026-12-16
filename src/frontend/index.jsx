@@ -1,25 +1,48 @@
 import React, { useEffect, useState } from 'react';
-import ForgeReconciler, { Text, Heading, Stack, LoadingSpinner, Badge } from '@forge/react';
+import ForgeReconciler, { Text, Heading, Stack } from '@forge/react';
+import { invoke } from '@forge/bridge';
 
 const App = () => {
   const [digest, setDigest] = useState(null);
+  const [error, setError] = useState(null);
   useEffect(() => {
-    fetch('/api/fetch-context')
-      .then(r => r.json())
+    invoke('fetchProjectContext')
       .then(setDigest)
-      .catch(() => setDigest({ error: 'failed to load context' }));
+      .catch(e => setError(String((e && e.message) || e || 'failed to load context')));
   }, []);
-  if (!digest) return <LoadingSpinner size="large" />;
-  if (digest.error) return <Text>{digest.error}</Text>;
+  if (error) {
+    return (
+      <Stack space="medium">
+        <Heading as="h2">ShipLens - Team Context Digest</Heading>
+        <Text>Could not load project context: {error}</Text>
+      </Stack>
+    );
+  }
+  if (!digest) {
+    return (
+      <Stack space="medium">
+        <Heading as="h2">ShipLens - Team Context Digest</Heading>
+        <Text>Loading project context...</Text>
+      </Stack>
+    );
+  }
+  const risks = digest.risks || [];
+  const summary = digest.summary || {};
+  const contributors = summary.contributors || [];
   return (
     <Stack space="medium">
       <Heading as="h2">ShipLens - Team Context Digest</Heading>
-      <Text>{digest.risks.length} risk signals detected</Text>
-      {digest.risks.map((r, i) => (
-        <Text key={i}>
-          <Badge appearance={r.type === 'stale' ? 'default' : 'warning'}> {r.type}</Badge> {r.message}
-        </Text>
+      <Text>
+        {summary.activeIssues || 0} active issues, {summary.decisionCount || 0} decisions this week
+      </Text>
+      {contributors.length > 0 && (
+        <Text>Active contributors: {contributors.map(c => c.user + ' (' + c.count + ')').join(', ')}</Text>
+      )}
+      <Text>{risks.length} risk signals detected</Text>
+      {risks.map((r, i) => (
+        <Text key={i}>[{r.type}] {r.message}</Text>
       ))}
+      {risks.length === 0 && <Text>No stale or churned issues right now.</Text>}
     </Stack>
   );
 };
