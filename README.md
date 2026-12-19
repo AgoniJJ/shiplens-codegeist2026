@@ -103,9 +103,9 @@ developer site). Approve the requested scopes (`read:jira-work`,
 - `manifest.yml` — Forge modules: `jira:projectPage` (digest panel),
   `rovo:agent` (Triage Copilot), two `rovo:action`s
   (`get-project-context`, `triage-issue`), and their resolver functions.
-- `src/resolvers/index.js` — Forge functions using `@forge/api` to read Jira
+- `src/resolvers.js` — Forge functions using `@forge/api` to read Jira
   issue activity (status transitions, updates, assignees) via JQL.
-- `src/resolvers/logic.js` — pure, unit-tested logic:
+- `src/logic.js` — pure, unit-tested logic:
   - `buildDigest(activities, issues, now)` — contributor roll-up over the
     last 7 days, decision count, and risk signals: **stale** (not Done and
     untouched for >7 days) and **churn** (≥3 status changes, not Done).
