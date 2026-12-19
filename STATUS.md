@@ -1,28 +1,24 @@
 # ShipLens STATUS
 
-## 重要更正
-Codegeist 2026 实际是 **Atlassian Forge 黑客松**（不是 Cloudflare Workers）。
-母任务假设有误，本项目按真实赛题执行。
+Codegeist 2026 entry (Atlassian Forge). Category: **Apps for Software Teams**.
+Bonus target: **Best Agents - Rovo/Assignable agents** (`rovo:agent` + `rovo:action`).
 
-## 选题理由
-- 赛题主题 "Build with context"：用 Teamwork Graph 让团队拥有共享上下文。
-- 真实痛点：Jira 新 issue 分诊靠人肉，stale/状态翻转的 issue 无系统预警。
-- demo 可完整跑通：jira:projectPage 面板 + Rovo agent，逻辑全部本地可测。
-- 命中类目：Apps for Software Teams；bonus：Rovo/Assignable Agents + Teamwork Graph。
+## Current state (2026-12-19)
 
-## 评审标准（各 20%）
-Technological Implementation / Design / Potential Impact / Innovation / Presentation（5分钟视频）。
+- **Submitted** on Devpost (confirmed received 2026-12-16): https://devpost.com/software/shiplens
+- **Deployed**: Forge production v2.3.0 on the `velascout` Jira Cloud site. The ShipLens Context project page was verified live against the test project board (3 active issues, matching the board).
+- **Demo video**: https://youtu.be/vYuUS1L2mo0 (2m27s, public)
+- **Tests**: `npm test` — 5/5 passing (digest stale/churn detection, contributor roll-up, decision counting, triage severity escalation)
+- **Install**: a signed Forge install link is in the Devpost submission's testing instructions; judges can also clone this repo and run the test suite with no Atlassian account (see README).
 
-## 进度
-- [x] 比赛详情抓取（curl + /tmp/dp.jar）
-- [x] 选题定稿：ShipLens（context digest + triage copilot）
-- [x] Forge 项目脚手架：manifest.yml / resolvers / @forge/react 前端 / vitest
-- [x] 本地 vitest 单测通过（5/5，vitest 2.1.9 / Node 22）
-- [x] GitHub repo: https://github.com/AgoniJJ/shiplens-codegeist2026 （已推送 main）
-- [ ] 部署到 Jira 云站做真实 demo
-- [ ] 5 分钟 demo 视频
-- [ ] Devpost 提交（留待项目成型后）
+## Code map
 
-## 待办
-- Forge CLI 部署需要 Atlassian 账号登录（forge register）。
-- 如限流可扩展：MCP bonus（expose MCP server）、Marketplace listing。
+- `manifest.yml` — `jira:projectPage`, `rovo:agent`, two `rovo:action`s (`get-project-context`, `triage-issue`)
+- `src/resolvers.js` — Forge resolvers reading Jira issue activity via JQL
+- `src/logic.js` — deterministic, unit-tested digest and triage logic
+- `src/frontend/index.jsx` — Custom UI digest panel
+- `tests/logic.test.js` — Vitest suite (5 tests)
+
+## Known limitation
+
+The Triage Copilot Rovo agent is defined in the manifest with its actions, but Rovo was not enabled on the development site during the build window, so the agent path is verified at the code and logic level rather than in a live Rovo Chat session. The digest panel is live-verified.
